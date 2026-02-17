@@ -1,0 +1,78 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2024"
+description = "Enterprise-ready Rust API starter built with Axum, PostgreSQL, and Redis"
+license = "MIT"
+repository = "https://github.com/example/rust-api-starter"
+keywords = ["api", "axum", "rest", "postgresql", "redis"]
+categories = ["web-programming::http-server"]
+
+[dependencies]
+# Web framework
+axum = { version = "0.8.8", features = ["json", "macros"] }
+tokio = { version = "1.49.0", features = ["full"] }
+tower-http = { version = "0.6.8", features = [
+    "trace",
+    "cors",
+    "compression-gzip",
+    "decompression-gzip",
+    "request-id",
+    "timeout",
+    "catch-panic",
+    "sensitive-headers",
+    "set-header",
+    "propagate-header",
+    "normalize-path",
+] }
+
+# Database
+sqlx = { version = "0.8.6", features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "chrono",
+    "uuid",
+    "macros",
+] }
+
+# Cache
+redis = { version = "1.0.3", features = ["tokio-comp", "connection-manager"] }
+
+# Rate limiting
+tower_governor = { version = "0.8.0", features = ["axum"] }
+
+# Serialization
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+
+# Validation
+validator = { version = "0.20.0", features = ["derive"] }
+
+# Error handling
+thiserror = "2.0.18"
+anyhow = "1"
+
+# Configuration
+dotenvy = "0.15.7"
+
+# Logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# OpenAPI documentation
+utoipa = { version = "5.4.0", features = ["axum_extras", "chrono", "yaml"] }
+utoipa-axum = "0.2.0"
+
+# Utilities
+chrono = { version = "0.4.43", features = ["serde"] }
+uuid = { version = "1.21.0", features = ["v4", "serde"] }
+
+# Memory allocator
+mimalloc = { version = "0.1.48", default-features = false }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

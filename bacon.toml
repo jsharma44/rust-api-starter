@@ -1,0 +1,11 @@
+# Hot reload: install with `cargo install --locked bacon`, then run `bacon run`
+# See https://dystroy.org/bacon/
+
+default_job = "run"
+
+[jobs.run]
+command = ["cargo", "run", "--color", "always"]
+need_stdout = true
+allow_warnings = true
+# Kill the running server before starting a new one so port 3000 is freed
+on_change_strategy = "kill_then_restart"
